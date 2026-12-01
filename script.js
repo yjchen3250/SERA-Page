@@ -28,15 +28,22 @@
   if (typeof dialog.showModal !== 'function') return;
   const expanded = dialog.querySelector('.expanded-figure');
   const caption = dialog.querySelector('.expanded-caption');
+  let figureRequest = 0;
   document.querySelectorAll('[data-zoom]').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const source = link.querySelector('img');
-      expanded.src = link.getAttribute('href');
+      const request = ++figureRequest;
+      expanded.src = source.currentSrc || source.src;
       expanded.alt = source.alt;
       caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
       dialog.showModal();
+      const original = new Image();
+      original.onload = () => {
+        if (dialog.open && request === figureRequest) expanded.src = original.src;
+      };
+      original.src = link.href;
     });
   });
   dialog.querySelector('[data-close-figure]').addEventListener('click', () => dialog.close());

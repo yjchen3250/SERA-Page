@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#4f46e5">
   <link rel="icon" href="assets/sera-mark.svg?v=logo2" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=logo2">
+  <link rel="preload" as="image" href="assets/teaser-web.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,7 +44,7 @@
     </section>
 
     <figure class="figure-frame teaser-frame wide-container">
-      <a class="figure-link" href="assets/teaser.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA preserves both stable scene state and local temporal change"><img src="assets/teaser.png" alt="SERA preserves both stable scene state and local temporal change" width="3465" height="2592" fetchpriority="high" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+      <a class="figure-link" href="assets/teaser.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA preserves both stable scene state and local temporal change"><picture><source srcset="assets/teaser-web.webp" type="image/webp"><img src="assets/teaser.png" alt="SERA preserves both stable scene state and local temporal change" width="3465" height="2592" fetchpriority="high" decoding="async"></picture><span class="zoom-label" aria-hidden="true">View larger</span></a>
         <figcaption>Preserving state and change. SERA selects representatives by jointly evaluating scene state and local change under a shared token budget.</figcaption>
     </figure>
 
@@ -58,7 +59,7 @@
       <h2 class="section-title">Method</h2>
       <p class="section-intro">SERA couples token selection and allocation by optimizing the regional representations retained under a shared token budget. Each candidate region carries an original-token representative and its attainable state–event cost. Selecting regions across P frames determines token identities, spatial granularity, and frame-level token quotas.</p>
       <figure class="figure-frame">
-        <a class="figure-link" href="assets/method.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA pipeline: anchor planning, state-event fidelity, and coupled allocation"><img src="assets/method.png" alt="SERA pipeline: anchor planning, state-event fidelity, and coupled allocation" width="2824" height="1354" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <a class="figure-link" href="assets/method.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA pipeline: anchor planning, state-event fidelity, and coupled allocation"><picture><source srcset="assets/method-web.webp" type="image/webp"><img src="assets/method.png" alt="SERA pipeline: anchor planning, state-event fidelity, and coupled allocation" width="2824" height="1354" loading="lazy" decoding="async"></picture><span class="zoom-label" aria-hidden="true">View larger</span></a>
         <figcaption>Coupling representation and allocation in SERA. (a) Temporal guidance selects I anchors, which are compressed into regional representatives. (b) State–event fidelity determines the representative and cost of each candidate P region. (c) The shared-budget tree-cut formulation jointly selects regions and their representatives, determining spatial granularity and frame-level token quotas. The retained I and P tokens are concatenated and passed to the frozen language model.</figcaption>
       </figure>
       <div class="method-grid">
@@ -72,12 +73,12 @@
       <h2 class="section-title">Results</h2>
       <p class="section-intro">With Qwen3-VL-8B and 32 input frames, SERA retains 90.5% of Full accuracy on average using just 5% of visual tokens. The results below compare accuracy across budgets and compression cost on Video-MME.</p>
       <figure class="figure-frame">
-        <a class="figure-link" href="assets/benchmarks.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA benchmark accuracy, performance across token retention, and compression efficiency"><img src="assets/benchmarks.png" alt="SERA benchmark accuracy, performance across token retention, and compression efficiency" width="1513" height="572" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <a class="figure-link" href="assets/benchmarks.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA benchmark accuracy, performance across token retention, and compression efficiency"><picture><source srcset="assets/benchmarks-web.webp" type="image/webp"><img src="assets/benchmarks.png" alt="SERA benchmark accuracy, performance across token retention, and compression efficiency" width="1513" height="572" loading="lazy" decoding="async"></picture><span class="zoom-label" aria-hidden="true">View larger</span></a>
         <figcaption>Accuracy and compression cost. Qwen3-VL-8B, 32 frames. (a) Per-benchmark accuracy relative to Full. (b) Eleven-benchmark mean accuracy across token retention rates. (c) Video-MME accuracy versus compression time, showing higher accuracy at comparable cost. Panels (a,c) use 5% retention.</figcaption>
       </figure>
       <div class="results-grid">
         <figure class="figure-frame">
-          <a class="figure-link" href="assets/budget-gains.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA accuracy gains over baselines across token retention rates"><img src="assets/budget-gains.png" alt="SERA accuracy gains over baselines across token retention rates" width="715" height="484" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+          <a class="figure-link" href="assets/budget-gains.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA accuracy gains over baselines across token retention rates"><picture><source srcset="assets/budget-gains-web.webp" type="image/webp"><img src="assets/budget-gains.png" alt="SERA accuracy gains over baselines across token retention rates" width="715" height="484" loading="lazy" decoding="async"></picture><span class="zoom-label" aria-hidden="true">View larger</span></a>
           <figcaption>Accuracy gains across token budgets. Qwen3-VL-8B, 32 frames. Each cell reports SERA minus the corresponding baseline in eleven-benchmark mean accuracy, in percentage points.</figcaption>
         </figure>
         <div class="result-copy">
@@ -110,7 +111,7 @@
       <h2 class="section-title">Case studies</h2>
       <p class="section-intro">These examples illustrate questions that require scene context and temporal change to be understood together. In the MotionBench example, SERA correctly identifies that the man moves the balloon under his left armpit after cradling it, linking the action to the resulting object–body relation. In the Perception Test example, SERA correctly locates the hidden object beneath the second container from the left after the containers move, tracking its association with the covering container. The compared methods answer both questions incorrectly.</p>
       <figure class="figure-frame">
-        <a class="figure-link" href="assets/qualitative.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: Qualitative examples from MotionBench and Perception Test"><img src="assets/qualitative.png" alt="Qualitative examples from MotionBench and Perception Test" width="1381" height="532" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <a class="figure-link" href="assets/qualitative.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: Qualitative examples from MotionBench and Perception Test"><picture><source srcset="assets/qualitative-web.webp" type="image/webp"><img src="assets/qualitative.png" alt="Qualitative examples from MotionBench and Perception Test" width="1381" height="532" loading="lazy" decoding="async"></picture><span class="zoom-label" aria-hidden="true">View larger</span></a>
         <figcaption>Tracking object state through time. Qwen3-VL-8B, 32 frames, 5% retention. Examples from MotionBench (top) and Perception Test (bottom). Each shows video frames, the question and answer choices, and predictions from eight compression methods.</figcaption>
       </figure>
     </section>
@@ -134,6 +135,6 @@
     <p class="expanded-caption"></p>
   </dialog>
   <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=images1"></script>
 </body>
 </html>

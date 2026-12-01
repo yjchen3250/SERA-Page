@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SERA: Coupling Representative Selection and Budget Allocation for Video Token Compression.">
+  <title>SERA · Video Token Compression</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/sera-mark.svg?v=logo2" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=logo2">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="SERA home"><img src="assets/sera-mark.svg?v=logo2" alt="" width="36" height="36"><span>SERA</span></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#qualitative">Case studies</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <h1><span>SERA: Coupling Representative Selection</span><span>and Budget Allocation for Video Token Compression</span></h1>
+      <p class="authors">Yangjian Chen · Yiting Wang · Libin Ma · Baokun Pan · Xing Gao</p>
+      <p class="affiliation">Kuaishou Technology</p>
+      <div class="hero-buttons">
+        <button class="btn btn-outline" type="button" disabled>Paper · coming soon</button>
+        <button class="btn btn-outline" type="button" disabled>Code · coming soon</button>
+        <button class="btn btn-outline" type="button" data-copy="bibtex">Copy BibTeX</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="tldr-box wide-container" aria-label="Summary">
+      <p class="tldr-text">A training-free video token compressor that couples representative selection and budget allocation through a shared reconstruction criterion.</p>
+    </section>
+
+    <figure class="figure-frame teaser-frame wide-container">
+      <a class="figure-link" href="assets/teaser.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA preserves both stable scene state and local temporal change"><img src="assets/teaser.png" alt="SERA preserves both stable scene state and local temporal change" width="3465" height="2592" fetchpriority="high" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <figcaption>Preserving state and change. SERA selects representatives by jointly evaluating scene state and local change under a shared token budget.</figcaption>
+    </figure>
+
+    <section class="abstract-band" id="abstract">
+      <div class="container abstract-inner">
+        <h2 class="section-title">Abstract</h2>
+        <p>Video large language models have advanced video understanding, but redundant visual tokens limit their inference efficiency. Token compression methods often select representatives and allocate budgets using separate criteria, without explicitly accounting for how well the selected tokens preserve scene context and temporal changes. We introduce SERA (State–Event Representation and Allocation), a training-free framework that couples representative selection and budget allocation through a shared reconstruction criterion. For each candidate region, SERA selects a representative token by minimizing the larger of its normalized state and change-weighted event reconstruction errors. The resulting regional costs guide spatial partitioning and frame-level token allocation under a shared budget. Across eleven benchmarks spanning general, temporal, and long-video understanding, SERA achieves the highest mean accuracy among the evaluated methods in Qwen3-VL-8B comparisons at all seven evaluated retention rates ranging from 5% to 30%, with 32- and 64-frame inputs. With 32 input frames and only 5% of visual tokens retained, SERA preserves 90.5% of the uncompressed accuracy on average while maintaining competitive inference efficiency. The results on LLaVA-OneVision-7B, LLaVA-Video-7B, and the larger Qwen3.5-27B further demonstrate the effectiveness of SERA across model families and scales.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="method">
+      <h2 class="section-title">Method</h2>
+      <p class="section-intro">SERA couples token selection and allocation by optimizing the regional representations retained under a shared token budget. Each candidate region carries an original-token representative and its attainable state–event cost. Selecting regions across P frames determines token identities, spatial granularity, and frame-level token quotas.</p>
+      <figure class="figure-frame">
+        <a class="figure-link" href="assets/method.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA pipeline: anchor planning, state-event fidelity, and coupled allocation"><img src="assets/method.png" alt="SERA pipeline: anchor planning, state-event fidelity, and coupled allocation" width="2824" height="1354" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <figcaption>Coupling representation and allocation in SERA. (a) Temporal guidance selects I anchors, which are compressed into regional representatives. (b) State–event fidelity determines the representative and cost of each candidate P region. (c) The shared-budget tree-cut formulation jointly selects regions and their representatives, determining spatial granularity and frame-level token quotas. The retained I and P tokens are concatenated and passed to the frozen language model.</figcaption>
+      </figure>
+      <div class="method-grid">
+        <article class="method-item"><div class="item-heading"><span class="item-number">01</span><h3>Anchor planning</h3></div><p>Compressed anchors provide scene references while leaving capacity for the remaining video.</p></article>
+        <article class="method-item"><div class="item-heading"><span class="item-number">02</span><h3>State–event fidelity</h3></div><p>Each region selects one original representative token, chosen to minimize the maximum of its normalized state error and change-weighted event reconstruction error.</p></article>
+        <article class="method-item"><div class="item-heading"><span class="item-number">03</span><h3>Coupled allocation</h3></div><p>A shared-budget tree-cut formulation jointly determines representatives, spatial granularity, and frame-level quotas.</p></article>
+      </div>
+    </section>
+
+    <section class="section container" id="results">
+      <h2 class="section-title">Results</h2>
+      <p class="section-intro">With Qwen3-VL-8B and 32 input frames, SERA retains 90.5% of Full accuracy on average using just 5% of visual tokens. The results below compare accuracy across budgets and compression cost on Video-MME.</p>
+      <figure class="figure-frame">
+        <a class="figure-link" href="assets/benchmarks.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA benchmark accuracy, performance across token retention, and compression efficiency"><img src="assets/benchmarks.png" alt="SERA benchmark accuracy, performance across token retention, and compression efficiency" width="1513" height="572" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <figcaption>Accuracy and compression cost. Qwen3-VL-8B, 32 frames. (a) Per-benchmark accuracy relative to Full. (b) Eleven-benchmark mean accuracy across token retention rates. (c) Video-MME accuracy versus compression time, showing higher accuracy at comparable cost. Panels (a,c) use 5% retention.</figcaption>
+      </figure>
+      <div class="results-grid">
+        <figure class="figure-frame">
+          <a class="figure-link" href="assets/budget-gains.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: SERA accuracy gains over baselines across token retention rates"><img src="assets/budget-gains.png" alt="SERA accuracy gains over baselines across token retention rates" width="715" height="484" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+          <figcaption>Accuracy gains across token budgets. Qwen3-VL-8B, 32 frames. Each cell reports SERA minus the corresponding baseline in eleven-benchmark mean accuracy, in percentage points.</figcaption>
+        </figure>
+        <div class="result-copy">
+          <h3>Accuracy across token budgets</h3>
+          <p>SERA maintains a consistent accuracy advantage as the token budget decreases. On Qwen3-VL-8B, it achieves the highest average accuracy at all seven evaluated retention rates with both 32- and 64-frame inputs.</p>
+          <p>At 5% retention with 32 frames, SERA leads on ten of eleven benchmarks spanning general, temporal, and long-video understanding; VidCom² performs better on LVBench. SERA retains 90.5% of uncompressed accuracy, averaged over benchmark-wise ratios.</p>
+        </div>
+      </div>
+      <div class="table-card">
+        <h3 class="table-title" id="accuracy-caption">Mean accuracy across video backbones (%)</h3>
+        <p class="table-hint">Scroll horizontally to view all token budgets.</p>
+        <div class="table-wrap" role="region" aria-labelledby="accuracy-caption" tabindex="0">
+        <table>
+          <caption class="sr-only">Mean accuracy across video backbones (%)</caption>
+          <thead><tr><th scope="col">Backbone / frames</th><th scope="col">Full</th><th scope="col">SERA · 25%</th><th scope="col">SERA · 15%</th><th scope="col">SERA · 5%</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Qwen3-VL-8B · 32</th><td>62.55</td><td>60.31</td><td>59.14</td><td>56.77</td></tr>
+            <tr><th scope="row">Qwen3-VL-8B · 64</th><td>64.65</td><td>62.32</td><td>61.08</td><td>57.78</td></tr>
+            <tr><th scope="row">LLaVA-OneVision-7B · 32</th><td>56.09</td><td>55.43</td><td>54.91</td><td>52.07</td></tr>
+            <tr><th scope="row">LLaVA-Video-7B · 32</th><td>59.07</td><td>57.56</td><td>56.24</td><td>54.58</td></tr>
+            <tr><th scope="row">Qwen3.5-27B · 32</th><td>68.05</td><td>65.45</td><td>63.99</td><td>59.93</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="table-note">Each score is the equally weighted mean accuracy over eleven benchmarks. Rates denote visual-token retention; Full is the uncompressed result for the same backbone and frame count.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="qualitative">
+      <h2 class="section-title">Case studies</h2>
+      <p class="section-intro">These examples illustrate questions that require scene context and temporal change to be understood together. In the MotionBench example, SERA correctly identifies that the man moves the balloon under his left armpit after cradling it, linking the action to the resulting object–body relation. In the Perception Test example, SERA correctly locates the hidden object beneath the second container from the left after the containers move, tracking its association with the covering container. The compared methods answer both questions incorrectly.</p>
+      <figure class="figure-frame">
+        <a class="figure-link" href="assets/qualitative.png" data-zoom target="_blank" rel="noopener" aria-label="Enlarge figure: Qualitative examples from MotionBench and Perception Test"><img src="assets/qualitative.png" alt="Qualitative examples from MotionBench and Perception Test" width="1381" height="532" loading="lazy" decoding="async"><span class="zoom-label" aria-hidden="true">View larger</span></a>
+        <figcaption>Tracking object state through time. Qwen3-VL-8B, 32 frames, 5% retention. Examples from MotionBench (top) and Perception Test (bottom). Each shows video frames, the question and answer choices, and predictions from eight compression methods.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" id="citation">
+      <div class="citation-heading"><h2 class="section-title">BibTeX</h2><button class="btn btn-outline" type="button" data-copy="bibtex">Copy BibTeX</button></div>
+      <p class="citation-note">Provisional citation; publication details will be added when the paper is available.</p>
+      <pre id="bibtex" tabindex="0" aria-label="BibTeX citation">@misc{chen2026sera,
+  title   = {{SERA}: Coupling Representative Selection and Budget Allocation for Video Token Compression},
+  author  = {Chen, Yangjian and Wang, Yiting and Ma, Libin and Pan, Baokun and Gao, Xing},
+  year    = {2026},
+  note    = {Manuscript}
+}</pre>
+    </section>
+  </main>
+
+  <footer><span>SERA · Video Token Compression</span><span>Project page · 2026</span></footer>
+  <dialog class="image-dialog" aria-label="Expanded figure">
+    <div class="dialog-toolbar"><span>Figure detail</span><button class="btn" type="button" data-close-figure autofocus>Close</button></div>
+    <img class="expanded-figure" alt="">
+    <p class="expanded-caption"></p>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
